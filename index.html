@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6d5dfc" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Focusly — To-do list</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Focusly home"><span class="brand-mark">✓</span><span>focusly</span></a>
+        <nav class="nav" aria-label="Task views">
+          <button class="nav-item active" data-filter="all"><span>▦</span> All tasks <b id="allCount">0</b></button>
+          <button class="nav-item" data-filter="today"><span>☀</span> Today <b id="todayCount">0</b></button>
+          <button class="nav-item" data-filter="upcoming"><span>◷</span> Upcoming <b id="upcomingCount">0</b></button>
+          <button class="nav-item" data-filter="completed"><span>✓</span> Completed <b id="completedCount">0</b></button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="mini-tip"><span>✦</span><p><strong>Small steps count.</strong><br />One task at a time.</p></div>
+          <button class="clear-completed" id="clearCompleted">Clear completed</button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+          <div class="greeting"><p id="weekday">Monday</p><h1>Good morning, Anshu <span>✦</span></h1></div>
+          <div class="top-actions"><div class="date-pill" id="dateLabel"></div><button class="icon-button" id="themeToggle" aria-label="Toggle theme">☾</button></div>
+        </header>
+
+        <section class="overview" aria-label="Progress overview">
+          <div class="progress-card">
+            <div class="progress-copy"><p>YOUR DAILY PROGRESS</p><h2><span id="completedHero">0</span> of <span id="totalHero">0</span> tasks done</h2><span class="encouragement" id="encouragement">Start with one tiny win today.</span></div>
+            <div class="progress-ring" id="progressRing" style="--progress: 0"><span id="percentHero">0%</span><small>complete</small></div>
+            <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon violet">▣</div><p>Tasks left</p><strong id="leftStat">0</strong></article>
+            <article class="stat-card"><div class="stat-icon amber">⚑</div><p>Due today</p><strong id="dueStat">0</strong></article>
+            <article class="stat-card"><div class="stat-icon mint">↗</div><p>Completion</p><strong id="completionStat">0%</strong></article>
+          </div>
+        </section>
+
+        <section class="tasks-section">
+          <div class="section-heading"><div><h2 id="listTitle">My tasks</h2><p id="taskSummary">Keep moving forward.</p></div><div class="task-tools"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search tasks" /></label><button class="sort-button" id="sortButton">Sort <span>⌄</span></button></div></div>
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="emptyState" hidden><div>✦</div><h3>Nothing here yet</h3><p>Add a task or choose another view.</p></div>
+        </section>
+      </section>
+    </main>
+
+    <button class="add-fab" id="openTaskModal"><span>＋</span> Add task</button>
+
+    <dialog class="task-dialog" id="taskDialog">
+      <form method="dialog" id="taskForm">
+        <div class="dialog-header"><div><p class="eyebrow">PLAN YOUR NEXT STEP</p><h2 id="dialogTitle">Add a task</h2></div><button class="close-dialog" type="button" id="closeDialog" aria-label="Close">×</button></div>
+        <label>Task name<input id="taskName" required maxlength="100" placeholder="What needs to get done?" autocomplete="off" /></label>
+        <div class="form-grid"><label>Due date<input id="taskDate" type="date" /></label><label>Priority<select id="taskPriority"><option value="high">High priority</option><option value="medium" selected>Medium priority</option><option value="low">Low priority</option></select></label></div>
+        <label>Category<select id="taskCategory"><option>Personal</option><option>Work</option><option>Health</option><option>Learning</option><option>Home</option></select></label>
+        <div class="dialog-actions"><button class="cancel" type="button" id="cancelDialog">Cancel</button><button class="save-task" type="submit">Save task</button></div>
+      </form>
+    </dialog>
+    <section class="meals-section" id="meals"><div class="section-heading"><div><p class="eyebrow">FUEL YOUR FOCUS</p><h2>Meal tracker</h2><p>Track what you eat, your way.</p></div><button class="meal-add-button" id="openMealModal"><span>＋</span> Log a meal</button></div><div class="nutrition-grid"><article class="nutrition-card calories"><span>Calories</span><strong id="caloriesTotal">0</strong><small>kcal today</small></article><article class="nutrition-card"><span>Protein</span><strong id="proteinTotal">0g</strong><small>building blocks</small></article><article class="nutrition-card"><span>Carbs</span><strong id="carbsTotal">0g</strong><small>daily energy</small></article><article class="nutrition-card"><span>Fat</span><strong id="fatTotal">0g</strong><small>essential fuel</small></article></div><div class="meal-list" id="mealList"></div><div class="empty-state meal-empty" id="mealEmpty"><div>◒</div><h3>No meals logged today</h3><p>Add a photo or enter a meal manually to begin.</p></div></section>
+    <dialog class="task-dialog meal-dialog" id="mealDialog"><form method="dialog" id="mealForm"><div class="dialog-header"><div><p class="eyebrow">NOURISH YOUR DAY</p><h2>Log a meal</h2></div><button class="close-dialog" type="button" id="closeMealDialog" aria-label="Close">×</button></div><div class="photo-picker"><input id="mealPhoto" type="file" accept="image/*" /><div id="photoPrompt"><span>◫</span><strong>Add a meal photo</strong><small>Optional — click to upload</small></div><img id="photoPreview" alt="Meal preview" hidden /></div><label>Meal name<input id="mealName" required maxlength="80" placeholder="e.g. Chicken rice bowl" autocomplete="off" /></label><div class="form-grid"><label>Meal type<select id="mealType"><option>Breakfast</option><option selected>Lunch</option><option>Dinner</option><option>Snack</option></select></label><label>Date<input id="mealDate" type="date" /></label></div><p class="macro-label">Nutrition (optional)</p><div class="macro-grid"><label>Calories<input id="mealCalories" type="number" min="0" placeholder="kcal" /></label><label>Protein<input id="mealProtein" type="number" min="0" placeholder="g" /></label><label>Carbs<input id="mealCarbs" type="number" min="0" placeholder="g" /></label><label>Fat<input id="mealFat" type="number" min="0" placeholder="g" /></label></div><div class="dialog-actions"><button class="cancel" type="button" id="cancelMealDialog">Cancel</button><button class="save-task" type="submit">Save meal</button></div></form></dialog>
+    <style>.meals-section{margin:38px clamp(28px,5vw,78px) 110px;margin-left:calc(244px + clamp(28px,5vw,78px));padding-top:36px;border-top:1px solid var(--line)}.meal-add-button{border:0;background:var(--nav);color:white;border-radius:9px;padding:11px 14px;font-size:12px;font-weight:600;cursor:pointer}.nutrition-grid{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:12px;margin-bottom:17px}.nutrition-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px 17px;display:flex;flex-direction:column}.nutrition-card span{font-size:11px;color:var(--muted)}.nutrition-card strong{font:600 23px Outfit;margin:5px 0 1px}.nutrition-card small{font-size:10px;color:var(--muted)}.nutrition-card.calories{background:linear-gradient(128deg,#ffefd4,#fff8ed);border-color:#ffead0}.nutrition-card.calories strong{color:#c46f15}.meal-list{display:grid;gap:10px}.meal{background:var(--panel);box-shadow:0 3px 15px rgba(40,35,80,.035);border-radius:13px;padding:12px 15px;display:flex;align-items:center;gap:13px}.meal-photo{width:48px;height:48px;border-radius:10px;object-fit:cover}.meal-photo-placeholder{width:48px;height:48px;border-radius:10px;background:#eeeaff;color:var(--violet);display:grid;place-items:center;font-size:20px}.meal-main{flex:1}.meal-name{margin:0 0 6px;font-size:14px;font-weight:600}.meal-meta,.meal-nutrition{font-size:11px;color:var(--muted)}.meal-nutrition{display:flex;gap:11px;align-items:center}.meal-nutrition strong{color:var(--text);font-size:12px}.meal-empty{padding:33px}.meal-dialog{width:min(92vw,510px)}.photo-picker{height:118px;border:1.5px dashed #cfc9fa;border-radius:10px;background:#faf9ff;margin-bottom:17px;position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer}.photo-picker input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}.photo-picker #photoPrompt{display:grid;place-items:center;gap:3px;color:#68627d;font-size:12px}.photo-picker #photoPrompt span{font-size:23px;color:var(--violet)}.photo-picker #photoPrompt small{color:#9792a8}.photo-picker img{width:100%;height:100%;object-fit:cover}.macro-label{color:#545266;font-size:12px;font-weight:600;margin:2px 0 8px}.macro-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.macro-grid label{min-width:0}.macro-grid input{width:100%}@media(max-width:950px){.meals-section{margin-left:clamp(28px,5vw,78px)}}@media(max-width:620px){.meals-section{margin:35px 17px 100px}.nutrition-grid{grid-template-columns:repeat(2,1fr)}.nutrition-card.calories{grid-column:span 2}.macro-grid{grid-template-columns:repeat(2,1fr)}.meal-nutrition span:not(:first-child){display:none}}</style>
+    <button id="installApp" hidden style="position:fixed;right:40px;bottom:88px;z-index:6;border:0;border-radius:10px;background:#201e35;color:#fff;padding:11px 16px;font:600 13px 'DM Sans',sans-serif;box-shadow:0 9px 23px rgba(31,29,53,.2);cursor:pointer">Install on Android</button>
+    <style>
+      body.dark .task-dialog{background:#242333;color:#f1eff8}body.dark .task-dialog input,body.dark .task-dialog select{background:#fff!important;color:#29283b!important;border-color:#d8d5e2!important;caret-color:#29283b}body.dark .task-dialog input::placeholder{color:#777387!important;opacity:1}body.dark .task-dialog label,body.dark .macro-label{color:#dedbea}body.dark .close-dialog,body.dark .cancel{background:#383747;color:#f1eff8}body.dark .photo-picker{background:#2c2b3b;border-color:#655e96}body.dark .photo-picker #photoPrompt{color:#e1def0}body.dark .food-calculator{background:#2a2939!important;border-color:#4d496b!important}body.dark .food-calculator select,body.dark .food-calculator input{background:#fff!important;color:#29283b!important;border-color:#d8d5e2!important}body.dark .food-calculator small,body.dark #unitBasis{color:#b9b4cc!important}body.dark .tag{background:#393746;color:#e4e0ef}body.dark .nutrition-card.calories{background:linear-gradient(128deg,#443526,#33291f);border-color:#59432d}body.dark .mini-tip{background:linear-gradient(135deg,#4a4278,#322d51)}
+    </style>
+    <script src="app.js"></script>
+    <script>
+      let installPrompt;
+      const installButton = document.getElementById('installApp');
+      window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installPrompt = event; installButton.hidden = false; });
+      installButton.addEventListener('click', async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installButton.hidden = true; });
+      window.addEventListener('appinstalled', () => { installButton.hidden = true; });
+      if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));
+    </script>
+  </body>
+</html>
